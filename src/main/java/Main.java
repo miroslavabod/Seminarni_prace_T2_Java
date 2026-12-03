@@ -1,18 +1,13 @@
+import java.util.Scanner;
+
 public class Main {
    public static void main(String[] args) {
-       HerniPlan plan = new HerniPlan();
-       plan.vezmi(Predmet.KLIC);
-       plan.vezmi(Predmet.ENERGETAK);
-       plan.poloz(Predmet.ENERGETAK);
-       plan.vypisInventar("K");
-
-
-       try {
-           Ulozeni.uloz(plan, "hra.txt");
-           Ulozeni.nahraj(plan, "hra.txt");
-           Ulozeni.nahraj(plan, "neexistuje.txt");
-       } catch (UlozeniException e) {
-           System.out.println(e.getMessage());   // Uložená hra neexistuje.
+       Hra hra = new Hra(new HerniPlan());
+       System.out.println(hra.uvod());
+       System.out.println(Hra.NAPOVEDA);
+       Scanner sc = new Scanner(System.in);
+       while (!hra.isKonec() && sc.hasNextLine()) {
+           System.out.println(hra.zpracuj(sc.nextLine()));
        }
    }
 }
