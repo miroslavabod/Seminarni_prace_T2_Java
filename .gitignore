@@ -1,0 +1,6 @@
+target/
+*.class
+hra.txt
+pokus.txt
+.idea/
+*.iml
