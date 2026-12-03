@@ -3,8 +3,11 @@ import java.util.*;
 
 /** Aktuální stav světa: kde hráč je, jak daleko je ve hře a co nese. */
 public class HerniPlan {
+   // kde hráč právě je
    private Lokace lokace = Lokace.POKOJ_315;
+   // jak daleko je ve hře
    private StavHry stav = StavHry.ZACATEK;
+   // co hráč nese
    private final List<Predmet> inventar = new ArrayList<>();
 
 
@@ -12,7 +15,11 @@ public class HerniPlan {
    public void vezmi(Predmet p) { inventar.add(p); }
 
 
-   // iterátor: bezpečné odebrání předmětu při procházení; vrací false, když ho hráč nemá
+   /**
+    * Odebere předmět z inventáře. Používá iterátor, protože ten umí bezpečně
+    * mazat při procházení seznamu. Vrací true, když se předmět odebral,
+    * a false, když ho hráč vůbec neměl.
+    */
    public boolean poloz(Predmet p) {
        Iterator<Predmet> it = inventar.iterator();
        while (it.hasNext()) {
@@ -25,7 +32,10 @@ public class HerniPlan {
    }
 
 
-   // stream + filtrace: vypíše jen předměty, které začínají na dané písmeno
+   /**
+    * Vypíše jen předměty, jejichž název konstanty začíná zadaným textem
+    * (stream + filtrace), např. "K" vypíše KLIC a KOLEJNI_KARTA.
+    */
    public void vypisInventar(String zacatek) {
        inventar.stream()
                .filter(p -> p.name().startsWith(zacatek))
@@ -33,6 +43,7 @@ public class HerniPlan {
    }
 
 
+   // jednoduché gettery a settery
    public Lokace getLokace() { return lokace; }
    public void setLokace(Lokace l) { lokace = l; }
    public StavHry getStav() { return stav; }

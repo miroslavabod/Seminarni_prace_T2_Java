@@ -7,8 +7,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/** Testy inventáře a ukládání/načítání hry. Soubory vznikají v dočasné složce. */
 public class HerniPlanTest {
 
+    // vezmi přidá předmět, poloz ho odebere; druhé poloz vrátí false
     @Test
     void vezmiAPolozMeniInventar() {
         HerniPlan plan = new HerniPlan();
@@ -19,6 +21,7 @@ public class HerniPlanTest {
         assertTrue(plan.getInventar().isEmpty());
     }
 
+    // uložená hra se po načtení do nového plánu musí rovnat původní
     @Test
     void ulozeniANahraniZachovaStav(@TempDir Path dir) throws Exception {
         String soubor = dir.resolve("hra.txt").toString();
@@ -35,6 +38,7 @@ public class HerniPlanTest {
         assertEquals(a.getInventar(), b.getInventar());
     }
 
+    // prázdný 3. řádek v souboru = prázdný inventář (starý obsah se smaže)
     @Test
     void prazdnyInventarSeNacte(@TempDir Path dir) throws Exception {
         String soubor = dir.resolve("hra.txt").toString();
@@ -45,12 +49,14 @@ public class HerniPlanTest {
         assertTrue(b.getInventar().isEmpty());
     }
 
+    // neexistující soubor -> UlozeniException
     @Test
     void chybejiciSouborVyhodiVyjimku() {
         assertThrows(UlozeniException.class,
                 () -> Ulozeni.nahraj(new HerniPlan(), "neexistuje.txt"));
     }
 
+    // neplatný předmět v souboru -> výjimka a plán zůstane původní
     @Test
     void poskozenySouborNezmeniPlan(@TempDir Path dir) throws Exception {
         Path f = dir.resolve("hra.txt");

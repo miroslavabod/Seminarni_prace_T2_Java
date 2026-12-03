@@ -16,9 +16,11 @@ public class Ulozeni {
 
    /** Zapíše lokaci, stav a inventář (názvy konstant enumů) do souboru. */
    public static void uloz(HerniPlan plan, String soubor) throws UlozeniException {
+       // inventář zapíšeme jako jeden řádek: KLIC,ENERGETAK
        String inventar = plan.getInventar().stream()
                .map(Predmet::name)
                .collect(Collectors.joining(","));
+       // řádek 1 = lokace, řádek 2 = stav, řádek 3 = předměty
        List<String> radky = List.of(plan.getLokace().name(), plan.getStav().name(), inventar);
        try {
            Files.write(Path.of(soubor), radky);
@@ -34,6 +36,7 @@ public class Ulozeni {
     */
    public static void nahraj(HerniPlan plan, String soubor) throws UlozeniException {
        Path cesta = Path.of(soubor);
+       // bez souboru není co načítat
        if (!Files.exists(cesta)) {
            throw new UlozeniException("Uložená hra neexistuje.");
        }
@@ -53,6 +56,8 @@ public class Ulozeni {
            plan.setStav(stav);
            plan.getInventar().clear();
            predmety.forEach(plan::vezmi);
+       // valueOf hodí IllegalArgumentException u neznámého názvu, get() zase
+       // IndexOutOfBounds u chybějícího řádku -> oboje je poškozený soubor
        } catch (IOException | IllegalArgumentException | IndexOutOfBoundsException e) {
            throw new UlozeniException("Soubor s uloženou hrou je poškozený.");
        }
