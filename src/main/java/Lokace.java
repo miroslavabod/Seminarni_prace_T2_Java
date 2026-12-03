@@ -1,3 +1,4 @@
+/** Místa ve hře: textový název a popis, který se vypíše při vstupu. */
 public enum Lokace {
    POKOJ_315("Pokoj 315", "Tvůj pokoj. Neustlaná postel, stůl a dveře na chodbu."),
    KOUPELNA("Koupelna", "Malá koupelna se sprchou a zrcadlem."),

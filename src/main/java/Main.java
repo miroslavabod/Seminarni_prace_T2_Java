@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+/** Spouští hru v konzoli: čte příkazy po řádcích, dokud hra neskončí. */
 public class Main {
    public static void main(String[] args) {
        Hra hra = new Hra(new HerniPlan());

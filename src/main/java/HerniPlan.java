@@ -1,16 +1,18 @@
 import java.util.*;
 
 
+/** Aktuální stav světa: kde hráč je, jak daleko je ve hře a co nese. */
 public class HerniPlan {
    private Lokace lokace = Lokace.POKOJ_315;
    private StavHry stav = StavHry.ZACATEK;
    private final List<Predmet> inventar = new ArrayList<>();
 
 
+   /** Přidá předmět do inventáře. */
    public void vezmi(Predmet p) { inventar.add(p); }
 
 
-   // iterátor: bezpečné odebrání předmětu při procházení
+   // iterátor: bezpečné odebrání předmětu při procházení; vrací false, když ho hráč nemá
    public boolean poloz(Predmet p) {
        Iterator<Predmet> it = inventar.iterator();
        while (it.hasNext()) {

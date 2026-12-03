@@ -4,9 +4,17 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 
+/**
+ * Ukládání a načítání rozehrané hry do textového souboru.
+ * Formát (3 řádky): lokace, stav hry, předměty oddělené čárkou, např.
+ *   CHODBA
+ *   ODEMKNUTE_DVERE
+ *   KLIC,ENERGETAK
+ */
 public class Ulozeni {
 
 
+   /** Zapíše lokaci, stav a inventář (názvy konstant enumů) do souboru. */
    public static void uloz(HerniPlan plan, String soubor) throws UlozeniException {
        String inventar = plan.getInventar().stream()
                .map(Predmet::name)
@@ -20,6 +28,10 @@ public class Ulozeni {
    }
 
 
+   /**
+    * Načte hru ze souboru do plánu. Neexistující soubor i poškozený obsah
+    * končí výjimkou UlozeniException a plán se v tom případě nezmění.
+    */
    public static void nahraj(HerniPlan plan, String soubor) throws UlozeniException {
        Path cesta = Path.of(soubor);
        if (!Files.exists(cesta)) {
@@ -32,6 +44,7 @@ public class Ulozeni {
            StavHry stav = StavHry.valueOf(radky.get(1));
            List<Predmet> predmety = radky.size() > 2
                    ? Arrays.stream(radky.get(2).split(","))
+                       .map(String::trim)                 // povol mezery kolem čárek
                        .filter(s -> !s.isBlank())          // filtrace prázdných hodnot
                        .map(Predmet::valueOf)
                        .collect(Collectors.toList())

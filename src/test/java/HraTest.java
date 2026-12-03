@@ -95,4 +95,17 @@ public class HraTest {
         assertTrue(nova.getPlan().getInventar().contains(Predmet.KLIC));
         new java.io.File(Hra.SOUBOR).delete();
     }
+
+    @Test
+    void nactenaVyhraUkonciHruAMezeryNevadi() throws Exception {
+        java.nio.file.Files.write(java.nio.file.Path.of(Hra.SOUBOR),
+                java.util.List.of("VNEJSEK", "HOTOVO", "KLIC, KOLEJNI_KARTA"));
+        try {
+            hra.zpracuj("nahraj");
+            assertTrue(hra.isKonec());
+            assertEquals(2, hra.getPlan().getInventar().size());
+        } finally {
+            new java.io.File(Hra.SOUBOR).delete();
+        }
+    }
 }

@@ -1,3 +1,4 @@
+/** Předměty (a věci ve světě) s názvem a popisem. */
 public enum Predmet {
    KLIC("Klíč", "Malý klíč od dveří pokoje."),
    ENERGETAK("Energeťák", "Plechovka energetického nápoje."),
