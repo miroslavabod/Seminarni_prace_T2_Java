@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Tým 2
 
 Jména: Jaroslav, Myroslava, Andrii
@@ -17,16 +16,3 @@ sh-5.3$ git merge uprava-popisu
 Auto-merging src/main/java/Lokace.java
 CONFLICT (content): Merge conflict in src/main/java/Lokace.java
 Automatic merge failed; fix conflicts and then commit the result.
-
-Vyřešení konfliktu:
-Revert editoru: Než soubor otevřete, v záložce Lokace.java udělejte File → Revert File. Pak se v editoru ukáže konflikt se značkami <<<<<<<.
-Volba verze: Nad konfliktem klikněte na Accept Both Changes, nebo si nechte jednu verzi řádku. Značky <<<<<<<, ======= a >>>>>>> musí zmizet.
-Uložení: Soubor uložte pomocí Ctrl+S (tečka u záložky zmizí).
-=======
-Tým 2 
-
-Jména:
-Jaroslav
-Myroslava
-Andrii
->>>>>>> clovek-c
