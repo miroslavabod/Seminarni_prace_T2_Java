@@ -33,13 +33,23 @@ public class HerniPlan {
 
 
    /**
-    * Vypíše jen předměty, jejichž název konstanty začíná zadaným textem
-    * (stream + filtrace), např. "K" vypíše KLIC a KOLEJNI_KARTA.
+    * Vrátí předměty z inventáře, jejichž NÁZEV PRO HRÁČE začíná zadaným textem
+    * (stream + filtrace). Porovnává se text bez diakritiky a bez ohledu na velikost
+    * písmen, takže "k" najde klíč i kolejní kartu a "energeťák" i "energetak" najde
+    * energeťáka. Název konstanty (ENERGETAK) se nepoužívá, hráč ho nezná.
     */
+   public List<Predmet> inventarZacinajiciNa(String zacatek) {
+       String hledany = Text.normalizuj(zacatek);
+       return inventar.stream()
+               .filter(p -> Text.normalizuj(p.getNazev()).startsWith(hledany))
+               .toList();
+   }
+
+
+   /** Vypíše názvy předmětů z {@link #inventarZacinajiciNa(String)}, např. "klíč". */
    public void vypisInventar(String zacatek) {
-       inventar.stream()
-               .filter(p -> p.name().startsWith(zacatek))
-               .forEach(System.out::println);
+       inventarZacinajiciNa(zacatek)
+               .forEach(p -> System.out.println(p.getNazev().toLowerCase()));
    }
 
 
