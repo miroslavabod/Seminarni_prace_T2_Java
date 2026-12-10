@@ -1,3 +1,4 @@
+
 import java.io.InputStream;
 import java.util.List;
 import java.util.Objects;
@@ -9,9 +10,10 @@ public enum Prikaz {
         @Override
         public void proved(HerniPlan plan, String[] parametry) {
             //TODO: Osetreni nespravnych vstupu
-            Lokace lokace = Lokace.zNazvu(parametry[0]); //cilovka
+            Lokace lokace = Lokace.zNazvu(parametry[0]);
             if (lokace == null) return;
-            if (!plan.getLokace().getSousedi().contains(lokace)) {
+
+            if (!plan.getLokace().jeSousedni(lokace)) {
                 System.out.println("Takova mistnost tu neni.");
             } else if (lokace.isZamceno()) {
                 System.out.println("Tahle je lokace je momentalne zamcena.");
@@ -52,6 +54,7 @@ public enum Prikaz {
 //                    System.out.println(p.getPopis());
 //                    return;
 //                }
+//            }
 //        }
         }
     },
