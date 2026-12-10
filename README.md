@@ -1,6 +1,6 @@
 Tým 2
 
-Jména: Jaroslav, Myroslava, Andrii
+Jména: Jaroslav, Myroslava, Anton
 
 
 Konflikt
