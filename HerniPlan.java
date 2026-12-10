@@ -5,30 +5,29 @@ public class HerniPlan {
    private Lokace lokace = Lokace.POKOJ_315;
    private StavHry stav = StavHry.ZACATEK;
    private final List<Predmet> inventar = new ArrayList<>();
+//   private final List<Objekt> objekt = new ArrayList<>();
 
 
-   public void vezmi(Predmet p) { inventar.add(p); }
+   public void vezmi(Predmet p) {
+       if (!lokace.getPredmety().contains(p))
+           System.out.println("Nic takoveho tu neni.");
+       else if (inventar.contains(p))
+           System.out.println("Predmet mas jiz v inventari!");
+       else
+           inventar.add(p);
+           System.out.println("Vzal jsi " + p.getNazev());
+   }
 
 
-   // iterátor: bezpečné odebrání předmětu při procházení
    public boolean poloz(Predmet p) {
-       Iterator<Predmet> it = inventar.iterator();
-       while (it.hasNext()) {
-           if (it.next() == p) {
-               it.remove();
-               return true;
-           }
+       if (inventar.contains(p)) {
+           inventar.remove(p);
+           lokace.getPredmety().add(p);
+           return true;
        }
        return false;
    }
 
-
-   // stream + filtrace: vypíše jen předměty, které začínají na dané písmeno
-   public void vypisInventar(String zacatek) {
-       inventar.stream()
-               .filter(p -> p.name().startsWith(zacatek))
-               .forEach(System.out::println);
-   }
 
 
    public Lokace getLokace() { return lokace; }
