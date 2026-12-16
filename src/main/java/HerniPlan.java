@@ -1,62 +1,77 @@
 import java.util.*;
 
 
-/** Aktuální stav světa: kde hráč je, jak daleko je ve hře a co nese. */
 public class HerniPlan {
-   // kde hráč právě je
    private Lokace lokace = Lokace.POKOJ_315;
-   // jak daleko je ve hře
    private StavHry stav = StavHry.ZACATEK;
-   // co hráč nese
    private final List<Predmet> inventar = new ArrayList<>();
+   private final Zkouska zkouska = new Zkouska();
+//   private final List<Objekt> objekt = new ArrayList<>();
 
 
-   /** Přidá předmět do inventáře. */
-   public void vezmi(Predmet p) { inventar.add(p); }
-
-
-   /**
-    * Odebere předmět z inventáře. Používá iterátor, protože ten umí bezpečně
-    * mazat při procházení seznamu. Vrací true, když se předmět odebral,
-    * a false, když ho hráč vůbec neměl.
-    */
-   public boolean poloz(Predmet p) {
-       Iterator<Predmet> it = inventar.iterator();
-       while (it.hasNext()) {
-           if (it.next() == p) {
-               it.remove();
-               return true;
+   // predmet se presune z lokace do inventare
+   public void vezmi(Predmet p) {
+       if (!lokace.getPredmety().contains(p)) {
+           System.out.println("Nic takového tu není.");
+       } else {
+           lokace.getPredmety().remove(p);
+           inventar.add(p);
+           if (p == Predmet.KLIC && stav == StavHry.ZACATEK) {
+               stav = StavHry.MA_KLIC;
            }
+           System.out.println("Vzal jsi " + p.getNazev());
+       }
+   }
+
+
+   // vypise nazev, popis, predmety, postavy a vychody aktualni lokace
+   public void vypisLokaci() {
+       System.out.println(lokace.getNazev());
+       System.out.println(lokace.getPopis());
+
+       if (!lokace.getPredmety().isEmpty()) {
+           System.out.print("Předměty:");
+           for (Predmet p : lokace.getPredmety()) {
+               System.out.print(" " + p.getNazev());
+           }
+           System.out.println();
+       }
+
+       String postavy = "";
+       for (NPC n : NPC.values()) {
+           if (n.getLokace() == lokace) {
+               postavy += " " + n.getJmeno();
+           }
+       }
+       if (!postavy.isEmpty()) {
+           System.out.println("Postavy:" + postavy);
+       }
+
+       String vychody = "";
+       for (Lokace l : Lokace.values()) {
+           if (lokace.jeSousedni(l)) {
+               vychody += " " + l.getNazev();
+           }
+       }
+       System.out.println("Východy:" + vychody);
+   }
+
+
+   public boolean poloz(Predmet p) {
+       if (inventar.contains(p)) {
+           inventar.remove(p);
+           lokace.getPredmety().add(p);
+           return true;
        }
        return false;
    }
 
 
-   /**
-    * Vrátí předměty z inventáře, jejichž NÁZEV PRO HRÁČE začíná zadaným textem
-    * (stream + filtrace). Porovnává se text bez diakritiky a bez ohledu na velikost
-    * písmen, takže "k" najde klíč i kolejní kartu a "energeťák" i "energetak" najde
-    * energeťáka. Název konstanty (ENERGETAK) se nepoužívá, hráč ho nezná.
-    */
-   public List<Predmet> inventarZacinajiciNa(String zacatek) {
-       String hledany = Text.normalizuj(zacatek);
-       return inventar.stream()
-               .filter(p -> Text.normalizuj(p.getNazev()).startsWith(hledany))
-               .toList();
-   }
 
-
-   /** Vypíše názvy předmětů z {@link #inventarZacinajiciNa(String)}, např. "klíč". */
-   public void vypisInventar(String zacatek) {
-       inventarZacinajiciNa(zacatek)
-               .forEach(p -> System.out.println(p.getNazev().toLowerCase()));
-   }
-
-
-   // jednoduché gettery a settery
    public Lokace getLokace() { return lokace; }
    public void setLokace(Lokace l) { lokace = l; }
    public StavHry getStav() { return stav; }
    public void setStav(StavHry s) { stav = s; }
    public List<Predmet> getInventar() { return inventar; }
+   public Zkouska getZkouska() { return zkouska; }
 }

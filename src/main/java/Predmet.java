@@ -1,33 +1,41 @@
-/**
- * Předměty a věci ve hře (klíč, energeťák, karta, dveře, turniket).
- * Každý má název a popis; do inventáře se ukládá jen jeho konstanta.
- */
 public enum Predmet {
    KLIC("Klíč", "Malý klíč od dveří pokoje."),
    ENERGETAK("Energeťák", "Plechovka energetického nápoje."),
-   KOLEJNI_KARTA("Kolejní karta", "Karta, kterou se otevírá turniket."),
-   DVERE("Dveře", "Zamčené dveře na chodbu."),
-   TURNIKET("Turniket", "Turniket u východu, potřebuje kolejní kartu.");
+   KOLEJNI_KARTA("Kolejní karta", "Karta, kterou se otevírá turniket.");
 
 
-   private final String nazev;   // název pro hráče
-   private final String popis;   // k čemu věc slouží
+
+   private final String nazev;
+   private final String popis;
 
 
-   // konstruktor enumu: volá se jednou pro každou konstantu výše
    Predmet(String nazev, String popis) {
        this.nazev = nazev;
        this.popis = popis;
    }
 
+    public static Predmet zNazvu(String nazev, boolean vypisChybu) { //kontroluje jestli existuje predmet s timto nazvem
+        String hledany = Text.normalizuj(nazev);
+        for (Predmet p : values()) {
+            // funguje nazev, jak ho vidi hrac (Energeťák), i nazev bez diakritiky (energetak)
+            if (hledany.equals(Text.normalizuj(p.getNazev())) || hledany.equals(Text.normalizuj(p.name()))) {
+                return p;
+            }
+        }
+        if(vypisChybu) System.out.println("Takový předmět neznám.");
+        return null;
+    }
 
-   /** Vrátí název předmětu. */
+    public static Predmet zNazvu(String nazev) {
+       return zNazvu(nazev, true);
+    }
+
+
    public String getNazev() {
        return nazev;
    }
 
 
-   /** Vrátí popis předmětu. */
    public String getPopis() {
        return popis;
    }

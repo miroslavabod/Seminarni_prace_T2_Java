@@ -1,22 +1,11 @@
 import java.text.Normalizer;
 
+public class Text {
 
-/** Pomocné metody pro práci s textem, který zadává hráč. */
-public final class Text {
-
-   private Text() {
-   }
-
-
-   /**
-    * Převede text na malá písmena bez diakritiky a bez nadbytečných mezer,
-    * např. " Energeťák " -> "energetak". Hráč tak může psát s háčky i bez nich.
-    */
-   public static String normalizuj(String text) {
-       if (text == null) {
-           return "";
-       }
-       String bezDiakritiky = Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-       return bezDiakritiky.toLowerCase().trim().replaceAll("\\s+", " ");
-   }
+    // Upravi text, aby sel porovnat s tim, co zadal hrac: bez diakritiky, malymi pismeny,
+    // podtrzitko = mezera. Napr. "Energeťák" -> "energetak", "POKOJ_315" -> "pokoj 315".
+    public static String normalizuj(String text) {
+        String bezDiakritiky = Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return bezDiakritiky.toLowerCase().replace('_', ' ').trim().replaceAll("\\s+", " ");
+    }
 }
