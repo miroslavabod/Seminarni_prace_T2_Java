@@ -1,6 +1,6 @@
 public enum Objekt {
     DVERE("Dveře", "Zamčené dveře na chodbu.", Lokace.CHODBA, Lokace.POKOJ_315, Predmet.KLIC),
-    TURNIKET("Turniket", "Turniket u východu, potřebuje kolejní kartu.", Lokace.VNEJSEK, Lokace.VRATNICE, Predmet.KOLEJNI_KARTA);
+    TURNIKET("Turniket", "Turniket u východu, potřebuje kolejní kartu.", Lokace.VENKU, Lokace.VRATNICE, Predmet.KOLEJNI_KARTA);
 
     private final String nazev;
     private final String popis;
@@ -33,14 +33,16 @@ public enum Objekt {
     }
 
     public static Objekt zNazvu(String nazev, boolean vypisChybu) { //kontroluje jestli existuje predmet s timto nazvem
-        String hledany = Text.normalizuj(nazev);
-        for (Objekt o : values()) {
-            if (hledany.equals(Text.normalizuj(o.nazev)) || hledany.equals(Text.normalizuj(o.name()))) {
-                return o;
+            try {
+                // String hledany = Text.normalizuj(nazev);
+//            hledany.replace(' ', '_').trim().replaceAll("\\s+", " ");
+                return Objekt.valueOf(Text.normalizuj(nazev).toUpperCase());
+            } catch (IllegalArgumentException e) {
+//            System.out.println("Tomu nerozumim. Napis pomoc");
+                if(vypisChybu) System.out.println("Takový objekt neznám.");
             }
-        }
-        if (vypisChybu) System.out.println("Takový objekt neznám.");
-        return null;
+            return null;
+
     }
 
     public static Objekt zNazvu(String nazev) {

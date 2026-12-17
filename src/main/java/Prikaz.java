@@ -1,8 +1,3 @@
-
-import java.io.InputStream;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.Scanner;
 
 public enum Prikaz {
@@ -17,22 +12,23 @@ public enum Prikaz {
             Lokace lokace = Lokace.zNazvu(spoj(parametry, 0, parametry.length));
             if (lokace == null) return;
 
+
             if (!plan.getLokace().jeSousedni(lokace)) {
                 System.out.println("Taková místnost tu není.");
                 return;
             }
 
             // turniket: s kolejni kartou se venku odemkne sam
-            if (lokace == Lokace.VNEJSEK && plan.getInventar().contains(Predmet.KOLEJNI_KARTA)) {
+            if (lokace == Lokace.VENKU && plan.getInventar().contains(Predmet.KOLEJNI_KARTA)) {
                 lokace.setZamceno(false);
                 System.out.println("Přiložíš kartu k turniketu a projdeš.");
             }
 
             if (lokace.isZamceno()) {
-                if (lokace == Lokace.VNEJSEK) {
+                if (lokace == Lokace.VENKU) {
                     System.out.println("Bez kolejní karty tě turniket nepustí.");
                 } else {
-                    System.out.println("Dveře jsou zamčené.");
+                    System.out.println("Dveře jsou zamčené. Použij klíč.");
                 }
                 return;
             }
@@ -67,19 +63,6 @@ public enum Prikaz {
             }
             else System.out.println("Nic takového neznám.");
 
-//            for (Predmet p : inventar) {
-//                if (parametry[0].equals(p.getNazev())) {
-//                    System.out.println(p.getPopis());
-//                    return;
-//                }
-//            }
-//            for (Predmet p : lokace.getPredmety()) {
-//                if (parametry[0].equals(p.getNazev())) {
-//                    System.out.println(p.getPopis());
-//                    return;
-//                }
-//            }
-//        }
         }
     },
 
@@ -219,20 +202,22 @@ public enum Prikaz {
     NAPOVEDA {
         @Override
         public void proved(HerniPlan plan, String[] parametry) {
-            System.out.println(" Dostupné příkazy:\n" +
-                    "                - chod <lokalita>\n" +
-                    "                - prozkoumej [vec]\n" +
-                    "                - vezmi <predmet>\n" +
-                    "                - poloz <predmet>\n" +
-                    "                - pouzij <predmet> <cil>\n" +
-                    "                - dej <predmet> <postava>\n" +
-                    "                - mluv <postava>\n" +
-                    "                - odpovez <vysledek>\n" +
-                    "                - inventar\n" +
-                    "                - napoveda\n" +
-                    "                - uloz <nazev>\n" +
-                    "                - nahraj <nazev>\n" +
-                    "                - konec");
+            System.out.println("""
+                     Dostupné příkazy:
+                                    - chod <lokalita>
+                                    - prozkoumej [vec]
+                                    - vezmi <predmet>
+                                    - poloz <predmet>
+                                    - pouzij <predmet> <cil>
+                                    - dej <predmet> <postava>
+                                    - mluv <postava>
+                                    - odpovez <vysledek>
+                                    - inventar
+                                    - napoveda
+                                    - uloz <nazev>
+                                    - nahraj <nazev>
+                                    - konec\
+                    """);
         }
     },
 
@@ -281,12 +266,12 @@ public enum Prikaz {
 
     // spoji slova od indexu "od" po index "do" (bez nej) do jednoho textu: {"pokoj", "315"} -> "pokoj 315"
     private static String spoj(String[] slova, int od, int do_) {
-        return String.join(" ", java.util.Arrays.copyOfRange(slova, od, do_));
+        return String.join("_", java.util.Arrays.copyOfRange(slova, od, do_));
     }
 
     public static Prikaz zNazvu(String nazev) {
         try {
-            return Prikaz.valueOf(nazev.toUpperCase());
+            return Prikaz.valueOf(Text.normalizuj(nazev).toUpperCase());
         } catch (IllegalArgumentException e) {
 //            System.out.println("Tomu nerozumim. Napis pomoc");
             System.out.println("Tomu nerozumím. Napiš napoveda.");

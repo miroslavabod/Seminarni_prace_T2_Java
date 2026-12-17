@@ -1,5 +1,4 @@
 import java.util.Arrays;
-import java.util.Optional;
 import java.util.Scanner;
 
 public class HerniSmycka {
@@ -14,6 +13,7 @@ public class HerniSmycka {
         System.out.println("Probudil ses zamčený v pokoji a za hodinu máš zkoušku. Dostaň se ven!");
         System.out.println();
         plan.vypisLokaci();
+        Prikaz.NAPOVEDA.proved(plan, new String[]{});
 
         // hra bezi, dokud hrac nevyhraje (stav HOTOVO)
         while (plan.getStav() != StavHry.HOTOVO) {

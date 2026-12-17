@@ -1,5 +1,5 @@
 public enum NPC {
-    ADAM("Adam", Lokace.IZBA_314) {
+    ADAM("Adam", Lokace.POKOJ_314) {
         @Override
         public void mluv(HerniPlan plan) {
             if (dostalPredmet) {
@@ -48,13 +48,14 @@ public enum NPC {
     }
 
     public static NPC zNazvu(String nazev) { //kontroluje jestli existuje predmet s timto nazvem
-        String hledany = Text.normalizuj(nazev);
-        for (NPC n : values()) {
-            if (hledany.equals(Text.normalizuj(n.jmeno)) || hledany.equals(Text.normalizuj(n.name()))) {
-                return n;
-            }
+        try {
+            // String hledany = Text.normalizuj(nazev);
+//            hledany.replace(' ', '_').trim().replaceAll("\\s+", " ");
+            return NPC.valueOf(Text.normalizuj(nazev).toUpperCase());
+        } catch (IllegalArgumentException e) {
+//            System.out.println("Tomu nerozumim. Napis pomoc");
+            System.out.println("Takovou osobu neznám.");
         }
-        System.out.println("Takový člověk tu není.");
         return null;
     }
 

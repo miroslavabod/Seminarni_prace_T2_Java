@@ -15,14 +15,12 @@ public enum Predmet {
    }
 
     public static Predmet zNazvu(String nazev, boolean vypisChybu) { //kontroluje jestli existuje predmet s timto nazvem
-        String hledany = Text.normalizuj(nazev);
-        for (Predmet p : values()) {
-            // funguje nazev, jak ho vidi hrac (Energeťák), i nazev bez diakritiky (energetak)
-            if (hledany.equals(Text.normalizuj(p.getNazev())) || hledany.equals(Text.normalizuj(p.name()))) {
-                return p;
-            }
+        try {
+            return Predmet.valueOf(Text.normalizuj(nazev).toUpperCase());
+        } catch (IllegalArgumentException e) {
+//            System.out.println("Tomu nerozumim. Napis pomoc");
+            if (vypisChybu) System.out.println("Takový předmět neznám.");
         }
-        if(vypisChybu) System.out.println("Takový předmět neznám.");
         return null;
     }
 

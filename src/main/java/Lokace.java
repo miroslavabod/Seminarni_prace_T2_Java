@@ -9,10 +9,10 @@ public enum Lokace {
     POKOJ_315("Pokoj 315", "Tvůj pokoj. Neustlaná postel, stůl a dveře na chodbu.", new ArrayList<>(List.of(Predmet.ENERGETAK)), false),
     KOUPELNA("Koupelna", "Malá koupelna se sprchou a zrcadlem.", new ArrayList<>(List.of(Predmet.KLIC)), false),
     CHODBA("Chodba", "Chodba ve 3. patře. Na konci jsou schody dolů k vrátnici.", new ArrayList<>(), true),
-    IZBA_314("Pokoj 314", "Zatmavený pokoj, na stole krabice od pizzy."),
+    POKOJ_314("Pokoj 314", "Zatmavený pokoj, na stole krabice od pizzy."),
     VRATNICE("Vrátnice", "Hala v přízemí. Za okénkem sedí vrátná, u východu je turniket."),
     // VNEJSEK je zamcen, dokud hrac nema kolejni kartu (turniket)
-    VNEJSEK("Venku", "Jdeš do školy.", new ArrayList<>(), true),
+    VENKU("Venku", "Jdeš do školy.", new ArrayList<>(), true),
     SKOLA ("Škola", "Vešel jsi do školy, jdi do třídy."),
     UCEBNA ("Učebna", "Přišel jsi do učebny, teď tě čeká zkouška.");
 
@@ -45,14 +45,11 @@ public enum Lokace {
     }
 
     public static Lokace zNazvu(String nazev) {
-        String hledany = Text.normalizuj(nazev);
-        for (Lokace l : values()) {
-            // funguje nazev, jak ho vidi hrac (Pokoj 315, Venku), i nazev konstanty (pokoj_315)
-            if (hledany.equals(Text.normalizuj(l.getNazev())) || hledany.equals(Text.normalizuj(l.name()))) {
-                return l;
-            }
+        try {
+            return Lokace.valueOf(Text.normalizuj(nazev).toUpperCase());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Takovou místnost neznám.");
         }
-        System.out.println("Takovou místnost neznám.");
         return null;
     }
 
@@ -77,24 +74,24 @@ public enum Lokace {
 
         if (this == CHODBA) {
             return cil == POKOJ_315
-                    || cil == IZBA_314
+                    || cil == POKOJ_314
                     || cil == VRATNICE;
         }
 
-        if (this == IZBA_314) {
+        if (this == POKOJ_314) {
             return cil == CHODBA;
         }
 
         if (this == VRATNICE) {
-            return cil == CHODBA || cil == VNEJSEK;
+            return cil == CHODBA || cil == VENKU;
         }
 
-        if (this == VNEJSEK) {
+        if (this == VENKU) {
             return cil == VRATNICE || cil == SKOLA;
         }
 
         if (this == SKOLA) {
-            return cil == VNEJSEK || cil == UCEBNA;
+            return cil == VENKU || cil == UCEBNA;
         }
 
         if (this == UCEBNA) {

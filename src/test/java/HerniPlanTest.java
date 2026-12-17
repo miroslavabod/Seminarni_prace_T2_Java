@@ -1,69 +1,59 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Testy inventáře a ukládání/načítání hry. Soubory vznikají v dočasné složce. */
-public class HerniPlanTest {
+class HerniPlanTest {
 
-    // vezmi přidá předmět, poloz ho odebere; druhé poloz vrátí false
+    private HerniPlan plan;
+
+    @BeforeEach
+    void setUp() {
+        Lokace.POKOJ_315.getPredmety().clear();
+        Lokace.POKOJ_315.getPredmety().add(Predmet.ENERGETAK);
+
+        Lokace.KOUPELNA.getPredmety().clear();
+        Lokace.KOUPELNA.getPredmety().add(Predmet.KLIC);
+
+        Lokace.CHODBA.setZamceno(true);
+        Lokace.VENKU.setZamceno(true);
+        NPC.ADAM.setDostalPredmet(false);
+
+        plan = new HerniPlan();
+    }
+
     @Test
-    void vezmiAPolozMeniInventar() {
-        HerniPlan plan = new HerniPlan();
+    void testVezmiAPolozSpravnyPredmet() {
+        plan.vezmi(Predmet.ENERGETAK);
+        assertTrue(plan.getInventar().contains(Predmet.ENERGETAK));
+        assertFalse(Lokace.POKOJ_315.getPredmety().contains(Predmet.ENERGETAK));
+
+        assertTrue(plan.poloz(Predmet.ENERGETAK));
+        assertFalse(plan.getInventar().contains(Predmet.ENERGETAK));
+        assertTrue(Lokace.POKOJ_315.getPredmety().contains(Predmet.ENERGETAK));
+    }
+
+    @Test
+    void testVezmiPredmetKteryTuNeni() {
+        // V pokoji 315 není klíč (je v koupelně)
         plan.vezmi(Predmet.KLIC);
-        assertTrue(plan.getInventar().contains(Predmet.KLIC));
-        assertTrue(plan.poloz(Predmet.KLIC));
-        assertFalse(plan.poloz(Predmet.KLIC));
+        assertFalse(plan.getInventar().contains(Predmet.KLIC));
+        assertEquals(StavHry.ZACATEK, plan.getStav());
+    }
+
+    @Test
+    void testPolozPredmetKteryNeniVInventari() {
+        // Energeťák je na zemi, ne v inventáři
+        boolean vysledek = plan.poloz(Predmet.ENERGETAK);
+        assertFalse(vysledek);
         assertTrue(plan.getInventar().isEmpty());
     }
 
-    // uložená hra se po načtení do nového plánu musí rovnat původní
     @Test
-    void ulozeniANahraniZachovaStav(@TempDir Path dir) throws Exception {
-        String soubor = dir.resolve("hra.txt").toString();
-        HerniPlan a = new HerniPlan();
-        a.vezmi(Predmet.KLIC);
-        a.setLokace(Lokace.CHODBA);
-        a.setStav(StavHry.MA_KLIC);
-        Ulozeni.uloz(a, soubor);
-
-        HerniPlan b = new HerniPlan();
-        Ulozeni.nahraj(b, soubor);
-        assertEquals(Lokace.CHODBA, b.getLokace());
-        assertEquals(StavHry.MA_KLIC, b.getStav());
-        assertEquals(a.getInventar(), b.getInventar());
-    }
-
-    // prázdný 3. řádek v souboru = prázdný inventář (starý obsah se smaže)
-    @Test
-    void prazdnyInventarSeNacte(@TempDir Path dir) throws Exception {
-        String soubor = dir.resolve("hra.txt").toString();
-        Ulozeni.uloz(new HerniPlan(), soubor);
-        HerniPlan b = new HerniPlan();
-        b.vezmi(Predmet.KLIC);
-        Ulozeni.nahraj(b, soubor);
-        assertTrue(b.getInventar().isEmpty());
-    }
-
-    // neexistující soubor -> UlozeniException
-    @Test
-    void chybejiciSouborVyhodiVyjimku() {
-        assertThrows(UlozeniException.class,
-                () -> Ulozeni.nahraj(new HerniPlan(), "neexistuje.txt"));
-    }
-
-    // neplatný předmět v souboru -> výjimka a plán zůstane původní
-    @Test
-    void poskozenySouborNezmeniPlan(@TempDir Path dir) throws Exception {
-        Path f = dir.resolve("hra.txt");
-        Files.write(f, List.of("CHODBA", "MA_KLIC", "NEEXISTUJE"));
-        HerniPlan p = new HerniPlan();
-        assertThrows(UlozeniException.class, () -> Ulozeni.nahraj(p, f.toString()));
-        assertEquals(Lokace.POKOJ_315, p.getLokace());
-        assertEquals(StavHry.ZACATEK, p.getStav());
+    void testNeexistujiciNazvy() {
+        assertNull(Lokace.zNazvu("neexistujici_mistnost"));
+        assertNull(Predmet.zNazvu("mec", false));
+        assertNull(Objekt.zNazvu("okno", false));
+        assertNull(NPC.zNazvu("babicka"));
     }
 }

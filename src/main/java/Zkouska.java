@@ -1,7 +1,7 @@
 public class Zkouska {
 
-    private String[] otazky = {"7 + 5 = ?", "9 * 3 = ?", "50 - 18 = ?"};
-    private String[] vysledky = {"12", "27", "32"};
+    private final String[] otazky = {"7 * 8 - 18 / 3 = ?", "6^2 - 14 + 5 = ?", "(45 - 9) / 4 * 3 = ?"};
+    private final String[] vysledky = {"50", "27", "27"};
     private int index = 0;
 
     public String uvod() {
